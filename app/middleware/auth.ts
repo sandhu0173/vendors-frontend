@@ -1,0 +1,7 @@
+export default defineNuxtRouteMiddleware((to) => {
+  const { token } = useAuth()
+
+  if (!token.value) {
+    return navigateTo(`/auth/login?redirect=${to.fullPath}`)
+  }
+})
