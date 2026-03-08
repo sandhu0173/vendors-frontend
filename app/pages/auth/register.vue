@@ -1,6 +1,10 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ title: 'Register' })
+useSeoMeta({
+  title: 'Register',
+  description: 'Create a MarketHub account to start shopping or become a vendor and sell your products.',
+  robots: 'noindex, nofollow',
+})
 
 const authStore = useAuthStore()
 const router = useRouter()

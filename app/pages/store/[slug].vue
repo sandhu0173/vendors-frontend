@@ -11,7 +11,13 @@ const v = computed(() => vendor.value as any)
 
 useSeoMeta({
   title: () => `${v.value?.store_name} - Store`,
-  description: () => v.value?.description,
+  description: () => v.value?.description || `Shop verified products from ${v.value?.store_name} on MarketHub.`,
+  ogTitle: () => `${v.value?.store_name} | MarketHub`,
+  ogDescription: () => v.value?.description || `Shop verified products from ${v.value?.store_name} on MarketHub.`,
+  ogType: 'website',
+  twitterCard: 'summary',
+  twitterTitle: () => `${v.value?.store_name} | MarketHub`,
+  twitterDescription: () => v.value?.description || `Shop verified products from ${v.value?.store_name}.`,
 })
 </script>
 

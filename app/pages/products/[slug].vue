@@ -16,7 +16,43 @@ useSeoMeta({
   title: () => p.value?.meta_title || p.value?.name,
   description: () => p.value?.meta_description || p.value?.description,
   ogTitle: () => p.value?.name,
-  ogDescription: () => p.value?.description,
+  ogDescription: () => p.value?.meta_description || p.value?.description,
+  ogImage: () => p.value?.images?.[0] ?? undefined,
+  ogType: 'product',
+  twitterCard: 'summary_large_image',
+  twitterTitle: () => p.value?.name,
+  twitterDescription: () => p.value?.meta_description || p.value?.description,
+  twitterImage: () => p.value?.images?.[0] ?? undefined,
+})
+
+useHead({
+  script: computed(() => p.value ? [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: p.value.name,
+      description: p.value.description,
+      image: p.value.images ?? [],
+      sku: p.value.sku,
+      brand: { '@type': 'Brand', name: p.value.vendor?.store_name },
+      offers: {
+        '@type': 'Offer',
+        price: p.value.price,
+        priceCurrency: 'USD',
+        availability: p.value.stock_quantity > 0
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/OutOfStock',
+      },
+      ...(p.value.reviews_count > 0 && {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: p.value.average_rating,
+          reviewCount: p.value.reviews_count,
+        },
+      }),
+    }),
+  }] : []),
 })
 
 const quantity = ref(1)

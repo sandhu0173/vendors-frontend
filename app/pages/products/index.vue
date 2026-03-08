@@ -12,7 +12,16 @@ const maxPrice = ref((route.query.max_price as string) || '')
 const sort = ref((route.query.sort as string) || 'created_at')
 const page = ref(Number(route.query.page) || 1)
 
-useSeoMeta({ title: 'All Products' })
+useSeoMeta({
+  title: 'All Products',
+  description: 'Browse thousands of products from verified vendors. Filter by category, price, and rating. Find the best deals on MarketHub.',
+  ogTitle: 'All Products | MarketHub',
+  ogDescription: 'Browse thousands of products from verified vendors. Filter by category, price, and rating.',
+  ogType: 'website',
+  twitterCard: 'summary',
+  twitterTitle: 'All Products | MarketHub',
+  twitterDescription: 'Browse thousands of products from verified vendors on MarketHub.',
+})
 
 const { data: categories } = await useAsyncData('cats', () => api('/categories'))
 

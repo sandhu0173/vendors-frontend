@@ -3,7 +3,13 @@ const { api } = useApi()
 
 useSeoMeta({
   title: 'MarketHub - Multi-Vendor Marketplace',
-  description: 'Discover thousands of products from verified vendors. Shop electronics, fashion, books, and more.',
+  description: 'Discover thousands of products from verified vendors. Shop electronics, fashion, books, home & garden and more with the best deals on MarketHub.',
+  ogTitle: 'MarketHub - Multi-Vendor Marketplace',
+  ogDescription: 'Discover thousands of products from verified vendors. Best deals on electronics, fashion, books and more.',
+  ogType: 'website',
+  twitterCard: 'summary_large_image',
+  twitterTitle: 'MarketHub - Multi-Vendor Marketplace',
+  twitterDescription: 'Discover thousands of products from verified vendors. Best deals every day.',
 })
 
 const { data: products, pending: loadingProducts } = await useAsyncData('featured-products', () =>

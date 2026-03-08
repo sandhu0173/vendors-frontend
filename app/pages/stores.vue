@@ -1,6 +1,13 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ title: 'All Stores' })
+useSeoMeta({
+  title: 'All Stores',
+  description: 'Browse all verified vendor stores on MarketHub. Discover unique products from hundreds of trusted sellers.',
+  ogTitle: 'All Stores | MarketHub',
+  ogDescription: 'Browse all verified vendor stores on MarketHub. Discover unique products from hundreds of trusted sellers.',
+  ogType: 'website',
+  twitterCard: 'summary',
+})
 
 const { api } = useApi()
 const { data: vendors, pending } = await useAsyncData('vendors', () => api('/vendors'))

@@ -1,6 +1,10 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'default' })
-useSeoMeta({ title: 'Login' })
+useSeoMeta({
+  title: 'Login',
+  description: 'Sign in to your MarketHub account to shop, manage orders, and more.',
+  robots: 'noindex, nofollow',
+})
 
 const authStore = useAuthStore()
 const router = useRouter()
